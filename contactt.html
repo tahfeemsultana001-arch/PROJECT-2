@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ffdde1, #c2e9fb);
+        }
+
+        header {
+            background: linear-gradient(to right, #ff4d6d, #ff758f);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 26px;
+        }
+
+        nav {
+            background: #ff4d6d;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .form-box {
+            width: 40%;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            border-radius: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e60039;
+        }
+
+        #thankYouMessage {
+            text-align: center;
+            margin-top: 15px;
+            color: green;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            background: #ff4d6d;
+            color: white;
+        }
+    </style>
+
+    <script>
+        function showThankYou(event) {
+            event.preventDefault(); 
+            document.getElementById("thankYouMessage").style.display = "block";
+        }
+    </script>
+
+</head>
+
+<body>
+
+<header>
+    📞 Contact Us
+</header>
+
+
+<nav>
+    <a href="indexx.html">Home</a>
+    <a href="car.html">Cars</a>
+    <a href="service.html">Services</a>
+    <a href="contactt.html">Contact</a>
+</nav>
+
+<div class="form-box">
+    <h2>Get In Touch</h2>
+    <form onsubmit="showThankYou(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+
+    <p id="thankYouMessage">✅ Thank You! Your message has been sent successfully.</p>
+</div>
+
+<footer>
+    © 2026 Elite Cars Showroom | Thank you for visiting 🚗💖
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Cars</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ffe6f0, #e6f0ff);
+        }
+
+        header {
+            background: linear-gradient(to right, #ff4d6d, #ff758f);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background: #ff4d6d;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: yellow;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 50px 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            margin: 15px 0 5px;
+            color: #333;
+        }
+
+        .price {
+            color: #ff4d6d;
+            font-weight: bold;
+            font-size: 18px;
+            text-shadow: 1px 1px 5px pink;
+        }
+
+        footer {
+            background: #ff4d6d;
+            text-align: center;
+            padding: 15px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 15px;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .popup button {
+            background: #ff4d6d;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        @keyframes fadeIn {
+            from {transform: scale(0.8);}
+            to {transform: scale(1);}
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🚗 Our Luxury Collection 💖
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Cars</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+</nav>
+
+<div class="container">
+
+    
+
+    <div class="card">
+        <img src="bmw.jpg">
+        <h3>BMW X5</h3>
+        <p class="price">$60,000</p>
+        <p>⚡ 3.0L Engine | 🏎 250km/h | ⭐ 4.8/5</p>
+        <button onclick="openPopup('BMW X5')">View Details</button>
+    </div>
+
+    <div class="card">
+        <img src="lambo.jpg">
+        <h3>Lamborghini Aventador</h3>
+        <p class="price">$89,000</p>
+        <p>⚡ V12 Engine | 🏎 350km/h | ⭐ 5/5</p>
+        <button onclick="openPopup('Lamborghini Aventador')">View Details</button>
+    </div>
+
+    <div class="card">
+        <img src="mercedes.jpg">
+        <h3>Mercedes C-Class</h3>
+        <p class="price">$58,000</p>
+        <p>⚡ 2.0L Engine | 🏎 240km/h | ⭐ 4.7/5</p>
+        <button onclick="openPopup('Mercedes C-Class')">View Details</button>
+    </div>
+
+    <div class="card">
+        <img src="audi.jpg">
+        <h3>Audi A6</h3>
+        <p class="price">$48,000</p>
+        <p>⚡ 2.0L Engine | 🏎 230km/h | ⭐ 4.6/5</p>
+        <button onclick="openPopup('Audi A6')">View Details</button>
+    </div>
+
+    <div class="card">
+        <img src="toyota.jpg">
+        <h3>Toyota Camry</h3>
+        <p class="price">$56,000</p>
+        <p>⚡ Hybrid | 🏎 210km/h | ⭐ 4.5/5</p>
+        <button onclick="openPopup('Toyota Camry')">View Details</button>
+    </div>
+
+    <div class="card">
+        <img src="kia.jpg">
+        <h3>Kia Sportage</h3>
+        <p class="price">$68,000</p>
+        <p>⚡ 2.5L Engine | 🏎 220km/h | ⭐ 4.4/5</p>
+        <button onclick="openPopup('Kia Sportage')">View Details</button>
+    </div>
+
+    <div class="card">
+        <img src="porsche.jpg">
+        <h3>Porsche 911</h3>
+        <p class="price">$900,000</p>
+        <p>⚡ 4.0L Engine | 🏎 330km/h | ⭐ 5/5</p>
+        <button onclick="openPopup('Porsche 911')">View Details</button>
+    </div>
+
+    <div class="card">
+        <img src="honda.jpg">
+        <h3>Honda X9</h3>
+        <p class="price">$66,000</p>
+        <p>⚡ 2.0L Engine | 🏎 200km/h | ⭐ 4.3/5</p>
+        <button onclick="openPopup('Honda X9')">View Details</button>
+    </div>
+
+    <div class="card">
+        <img src="ferrari.jpg">
+        <h3>Ferrari F8</h3>
+        <p class="price">$109,000</p>
+        <p>⚡ V8 Engine | 🏎 340km/h | ⭐ 5/5</p>
+        <button onclick="openPopup('Ferrari F8')">View Details</button>
+    </div>
+
+</div>
+
+<div class="popup" id="carPopup">
+    <div class="popup-content" id="popupContent"></div>
+</div>
+
+
+<nav>
+    <a href="indexx.html">Home</a>
+    <a href="car.html">Cars</a>
+    <a href="service.html">Services</a>
+    <a href="contactt.html">Contact</a>
+</nav>
+
+<footer>
+    © 2026 Elite Cars Showroom | Designed with 💖 by Tahfeem
+</footer>
+
+<script>
+    let selectedCar = "";
+
+    function openPopup(carName) {
+        selectedCar = carName;
+
+        document.getElementById("popupContent").innerHTML = `
+            <h2>${carName}</h2>
+            <h3>Enter Your Details</h3>
+            <input type="text" id="custName" placeholder="Full Name">
+            <input type="tel" id="custPhone" placeholder="Phone Number">
+            <input type="email" id="custEmail" placeholder="Email Address">
+            <button onclick="confirmStep()">Book Now</button>
+            <button onclick="closePopup()" style="background:gray;margin-top:10px;">Cancel</button>
+        `;
+
+        document.getElementById("carPopup").style.display = "flex";
+    }
+
+    function confirmStep() {
+        let name = document.getElementById("custName").value;
+        let phone = document.getElementById("custPhone").value;
+        let email = document.getElementById("custEmail").value;
+
+        if(name === "" || phone === "" || email === ""){
+            alert("Please fill all details!");
+            return;
+        }
+
+        document.getElementById("popupContent").innerHTML = `
+            <h2>Confirm Booking</h2>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Car:</strong> ${selectedCar}</p>
+            <button onclick="finalBooking('${name}')">Confirm Booking</button>
+            <button onclick="closePopup()" style="background:gray;margin-top:10px;">Cancel</button>
+        `;
+    }
+
+    function finalBooking(name) {
+        document.getElementById("popupContent").innerHTML = `
+            <h2>Booking Submitted ✅</h2>
+            <p>Thank You <strong>${name}</strong> for booking <strong>${selectedCar}</strong>.</p>
+            <p>Our team will contact you soon.</p>
+            <p>🚗 Buy More Cars 💖</p>
+            <button onclick="closePopup()">Close</button>
+        `;
+    }
+
+    function closePopup() {
+        document.getElementById("carPopup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

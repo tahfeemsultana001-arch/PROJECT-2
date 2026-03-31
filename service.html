@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Premium Services</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: url('servicenow.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            position: relative;
+        }
+
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        header {
+            background: crimson;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background: black;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .content {
+            padding: 40px;
+            text-align: center;
+        }
+
+        select {
+            padding: 10px;
+            width: 250px;
+            margin-bottom: 30px;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .box {
+            background: rgba(0, 0, 0, 0.8);
+            margin: 20px auto;
+            padding: 25px;
+            width: 80%;
+            max-width: 650px;
+            border-radius: 10px;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.4s ease-in-out;
+        }
+
+        .box.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .box:hover {
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        ul {
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        button {
+            background: crimson;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: darkred;
+        }
+
+        
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 15px black;
+        }
+
+        .popup input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        .close-btn {
+            background: black;
+            color: white;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: black;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+
+    <script>
+        function showService() {
+            var value = document.getElementById("serviceSelect").value;
+
+            var boxes = document.querySelectorAll(".box");
+            boxes.forEach(box => {
+                box.classList.remove("show");
+                box.style.display = "none";
+            });
+
+            if (value) {
+                var selectedBox = document.getElementById(value);
+                selectedBox.style.display = "block";
+                setTimeout(() => {
+                    selectedBox.classList.add("show");
+                }, 10);
+            }
+        }
+
+        function openPopup() {
+            document.getElementById("popupForm").style.display = "block";
+        }
+
+        function closePopup() {
+            document.getElementById("popupForm").style.display = "none";
+        }
+    </script>
+</head>
+
+<body>
+
+<header>
+    ELITE CAR SHOWROOM - SERVICES
+</header>
+
+<nav>
+    <a href="indexx.html">Home</a>
+    <a href="car.html">Cars</a>
+    <a href="service.html">Services</a>
+    <a href="contactt.html">Contact</a>
+</nav>
+
+<div class="content">
+
+    <h2>Select a Service</h2>
+
+    <select id="serviceSelect" onchange="showService()">
+        <option value="">-- Choose Service --</option>
+        <option value="finance">💰 Car Financing</option>
+        <option value="insurance">🛡 Car Insurance</option>
+        <option value="servicing">🔧 Car Servicing</option>
+    </select>
+
+    <div class="box" id="finance">
+        <h2>💰 Car Financing</h2>
+        <p>Flexible loan solutions tailored to your budget.</p>
+        <ul>
+            <li>Low Interest EMI</li>
+            <li>Up to 90% Loan Coverage</li>
+            <li>Quick Approval Process</li>
+            <li>No Hidden Charges</li>
+        </ul>
+        <button onclick="openPopup()">Apply Now</button>
+    </div>
+
+    <div class="box" id="insurance">
+        <h2>🛡 Car Insurance</h2>
+        <p>Comprehensive protection for your vehicle.</p>
+        <ul>
+            <li>Zero Depreciation</li>
+            <li>Cashless Repairs</li>
+            <li>Fast Claim Settlement</li>
+            <li>24/7 Support</li>
+        </ul>
+        <button onclick="openPopup()">Get Insurance</button>
+    </div>
+
+    <div class="box" id="servicing">
+        <h2>🔧 Car Servicing</h2>
+        <p>Expert maintenance to keep your car running smoothly.</p>
+        <ul>
+            <li>Certified Technicians</li>
+            <li>Genuine Spare Parts</li>
+            <li>Free First Service</li>
+            <li>Emergency Breakdown Help</li>
+        </ul>
+        <button onclick="openPopup()">Book Service</button>
+    </div>
+
+</div>
+
+<div class="popup" id="popupForm">
+    <h3>Service Booking</h3>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <button>Submit</button>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<footer>
+    © 2026 Elite Cars Showroom | Premium Experience 🚗
+</footer>
+
+</body>
+</html>
